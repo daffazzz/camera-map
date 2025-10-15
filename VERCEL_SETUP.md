@@ -96,6 +96,10 @@ Setelah deployment selesai:
 - Pastikan semua environment variables required sudah diset
 - Error "Missing required environment variables" berarti ada variable yang belum diset
 
+### Error "No Output Directory named public"
+- Sudah diperbaiki dengan `outputDirectory: "."` di `vercel.json`
+- Ini karena aplikasi static site dengan file di root directory, bukan di folder `public`
+
 ## File Penting
 
 - `config.template.js` - Template dengan placeholders

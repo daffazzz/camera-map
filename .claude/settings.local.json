@@ -6,7 +6,8 @@
       "Bash(git commit -m \"Initial commit - Camera Map with GPS, Weather, and Photo Documentation\")",
       "Bash(git remote add origin https://github.com/daffazzz/camera-map.git)",
       "Bash(git branch -M main)",
-      "Bash(git push -u origin main)"
+      "Bash(git push -u origin main)",
+      "Bash(git add -A)"
     ],
     "deny": [],
     "ask": []
