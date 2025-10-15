@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Map - Dokumentasi Foto Proyek</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Leaflet MarkerCluster CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Project Selection Modal -->
+    <div id="projectModal" class="modal">
+        <div class="modal-content">
+            <h2>Pilih Proyek</h2>
+            <div id="projectList"></div>
+            <div class="modal-actions">
+                <button id="createProjectBtn" class="btn btn-secondary">
+                    <i class="fas fa-plus"></i> Buat Proyek Baru
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Project Modal -->
+    <div id="createProjectModal" class="modal">
+        <div class="modal-content">
+            <h2>Buat Proyek Baru</h2>
+            <input type="text" id="projectName" placeholder="Nama Proyek" />
+            <textarea id="projectDescription" placeholder="Deskripsi Proyek (opsional)"></textarea>
+            <div class="modal-actions">
+                <button id="cancelProjectBtn" class="btn btn-secondary">Batal</button>
+                <button id="saveProjectBtn" class="btn btn-primary">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div id="container">
+        <!-- Map View -->
+        <div id="mapView" class="view active">
+            <div id="map"></div>
+
+            <!-- Top Info Bar -->
+            <div class="info-bar">
+                <div class="current-project">
+                    <i class="fas fa-folder"></i>
+                    <span id="currentProjectName">Belum ada proyek dipilih</span>
+                </div>
+                <button id="changeProjectBtn" class="btn btn-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </button>
+            </div>
+
+            <!-- Camera Button -->
+            <button id="cameraBtn" class="camera-btn" disabled title="Pilih proyek terlebih dahulu">
+                <i class="fas fa-camera"></i>
+            </button>
+        </div>
+
+        <!-- Camera View -->
+        <div id="cameraView" class="view">
+            <video id="videoElement" autoplay playsinline></video>
+            <canvas id="canvas" style="display: none;"></canvas>
+
+            <!-- Time Mark Overlay -->
+            <div id="timemarkOverlay" class="timemark-overlay">
+                <div class="timemark-item">
+                    <i class="fas fa-clock"></i>
+                    <span id="timeDisplay">--:--:--</span>
+                </div>
+                <div class="timemark-item">
+                    <i class="fas fa-calendar"></i>
+                    <span id="dateDisplay">-- --- ----</span>
+                </div>
+                <div class="timemark-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span id="locationDisplay">Mendapatkan lokasi...</span>
+                </div>
+                <div class="timemark-item">
+                    <i class="fas fa-cloud"></i>
+                    <span id="weatherDisplay">--°C</span>
+                </div>
+                <div class="timemark-item">
+                    <i class="fas fa-compass"></i>
+                    <span id="coordsDisplay">--, --</span>
+                </div>
+            </div>
+
+            <!-- Camera Controls -->
+            <div class="camera-controls">
+                <button id="backBtn" class="btn btn-icon">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <button id="captureBtn" class="btn btn-capture">
+                    <i class="fas fa-camera"></i>
+                </button>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="loading-indicator">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Menyimpan foto...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Preview Modal -->
+    <div id="photoModal" class="modal">
+        <div class="modal-content photo-preview">
+            <span class="close-modal">&times;</span>
+            <img id="photoPreview" src="" alt="Photo Preview" />
+            <div class="photo-info">
+                <p><strong>Waktu:</strong> <span id="photoTime"></span></p>
+                <p><strong>Lokasi:</strong> <span id="photoLocation"></span></p>
+                <p><strong>Koordinat:</strong> <span id="photoCoords"></span></p>
+            </div>
+            <div class="photo-actions">
+                <button id="downloadPhotoBtn" class="btn btn-download">
+                    <i class="fas fa-download"></i> Download Foto
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo List Modal (for clusters) -->
+    <div id="photoListModal" class="modal photo-list-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="closePhotoList">&times;</span>
+            <h2><span id="photoListCount">0</span> Foto di Lokasi Ini</h2>
+            <div id="photoGrid" class="photo-grid"></div>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Leaflet MarkerCluster JS -->
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Main App -->
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

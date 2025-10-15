@@ -1,0 +1,31 @@
+{
+  "name": "camera-map",
+  "version": "1.0.0",
+  "description": "Aplikasi dokumentasi foto berbasis lokasi dengan GPS, weather, dan map integration",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx http-server -p 8000 -o",
+    "start": "npx http-server -p 8000"
+  },
+  "keywords": [
+    "camera",
+    "map",
+    "gps",
+    "geolocation",
+    "weather",
+    "photo",
+    "documentation",
+    "leaflet",
+    "supabase"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/camera-map.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/camera-map/issues"
+  },
+  "homepage": "https://github.com/yourusername/camera-map#readme"
+}
