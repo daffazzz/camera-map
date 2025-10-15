@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "Bash(git init)",
-      "Bash(git add .)"
+      "Bash(git add .)",
+      "Bash(git commit -m \"Initial commit - Camera Map with GPS, Weather, and Photo Documentation\")",
+      "Bash(git remote add origin https://github.com/daffazzz/camera-map.git)",
+      "Bash(git branch -M main)",
+      "Bash(git push -u origin main)"
     ],
     "deny": [],
     "ask": []
